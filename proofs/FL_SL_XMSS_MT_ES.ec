@@ -4035,7 +4035,9 @@ while(   i{1} = size pkWOTSs'{2}
     move: (ubti _); 1: smt().
     rewrite /nr_nodes_ht /nr_trees /nr_nodes /l'.
     by rewrite /= -?exprD_nneg ?addr_ge0 ?mulr_ge0 ?ge1_hp; smt(ge1_hp size_rcons).
-  split => [/#|]; split => [/#|].
+  split => [/#|]; split => [_ ltd1 |].
+  - apply (ler_lt_trans tidx{2}); 1: by rewrite leq_div //; smt(ge2_lp).
+    by apply ubti => /#.
   split => [i ge0_i ltszpk1_i |].
   - rewrite ?nth_rcons; case (i < size tkpidxs{2}) => [/# | ?].
     rewrite (: i = size tkpidxs{2}) 1:/# ge0_tdvl /=.
